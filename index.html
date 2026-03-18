@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Unique Portfolio</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+        --text: #ffffff;
+        --card: rgba(255, 255, 255, 0.1);
+        --accent: #00f7ff;
+        --muted: #cfd8dc;
+      }
+      body.light {
+        --bg: linear-gradient(135deg, #f5f7fa, #c3cfe2);
+        --text: #0f172a;
+        --card: rgba(255, 255, 255, 0.8);
+        --accent: #2563eb;
+        --muted: #334155;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+      }
+      body {
+        background: var(--bg);
+        color: var(--text);
+        transition: 0.4s;
+      }
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 40px;
+        background: rgba(0, 0, 0, 0.35);
+        backdrop-filter: blur(10px);
+        position: sticky;
+        top: 0;
+        z-index: 10;
+      }
+      header h1 {
+        color: var(--accent);
+      }
+      nav a {
+        margin-left: 18px;
+        text-decoration: none;
+        color: var(--text);
+        transition: 0.3s;
+      }
+      nav a:hover {
+        color: var(--accent);
+      }
+      .toggle {
+        border: 1px solid var(--accent);
+        padding: 6px 12px;
+        border-radius: 20px;
+        cursor: pointer;
+      }
+      .hero {
+        min-height: 90vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 40px;
+      }
+      .hero img {
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        margin-bottom: 20px;
+        border: 3px solid var(--accent);
+      }
+      .hero h2 {
+        font-size: 3rem;
+      }
+      .hero span {
+        color: var(--accent);
+      }
+      .hero p {
+        margin: 10px 0 20px;
+        color: var(--muted);
+      }
+      .btn {
+        padding: 10px 20px;
+        background: var(--accent);
+        border: none;
+        color: black;
+        cursor: pointer;
+        border-radius: 25px;
+        transition: 0.3s;
+        text-decoration: none;
+        display: inline-block;
+      }
+      .btn:hover {
+        transform: scale(1.1);
+      }
+      .section {
+        padding: 70px 40px;
+        opacity: 0;
+        transform: translateY(40px);
+        transition: all 0.8s ease;
+      }
+      .section.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+      }
+      .card {
+        background: var(--card);
+        padding: 20px;
+        border-radius: 15px;
+        backdrop-filter: blur(10px);
+        transition: 0.3s;
+        text-align: center;
+      }
+      .card img {
+        width: 100%;
+        border-radius: 10px;
+        margin-bottom: 10px;
+      }
+      .card:hover {
+        transform: translateY(-10px);
+      }
+      .skills {
+        max-width: 700px;
+        margin: auto;
+      }
+      .skill {
+        margin-bottom: 15px;
+      }
+      .skill-name {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 5px;
+      }
+      .bar {
+        background: #555;
+        border-radius: 20px;
+        overflow: hidden;
+      }
+      .bar span {
+        display: block;
+        height: 10px;
+        background: var(--accent);
+        width: 0;
+      }
+      footer {
+        text-align: center;
+        padding: 20px;
+        background: rgba(0, 0, 0, 0.5);
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>MyPortfolio</h1>
+      <nav>
+        <a href="#">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+        <span class="toggle" onclick="toggleTheme()">Toggle</span>
+      </nav>
+    </header>
+
+    <section class="hero section">
+      <img src="https://via.placeholder.com/150" alt="Profile" />
+      <h2>Hello, I'm <span>Your Name</span></h2>
+      <p>A Creative Web Developer</p>
+      <a href="resume.pdf" download class="btn">Download Resume</a>
+    </section>
+
+    <section id="about" class="section">
+      <h2>About Me</h2>
+      <p>
+        I create modern and unique websites with clean design and smooth user
+        experience.
+      </p>
+    </section>
+
+    <section id="skills" class="section">
+      <h2>Technical Skills</h2>
+      <div class="skills">
+        <div class="skill">
+          <div class="skill-name"><span>HTML</span><span>90%</span></div>
+          <div class="bar"><span data-width="90%"></span></div>
+        </div>
+        <div class="skill">
+          <div class="skill-name"><span>CSS</span><span>85%</span></div>
+          <div class="bar"><span data-width="85%"></span></div>
+        </div>
+        <div class="skill">
+          <div class="skill-name"><span>JavaScript</span><span>80%</span></div>
+          <div class="bar"><span data-width="80%"></span></div>
+        </div>
+        <div class="skill">
+          <div class="skill-name"><span>React</span><span>70%</span></div>
+          <div class="bar"><span data-width="70%"></span></div>
+        </div>
+        <div class="skill">
+          <div class="skill-name"><span>Networking</span><span>75%</span></div>
+          <div class="bar"><span data-width="75%"></span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="section">
+      <h2>My Projects</h2>
+      <div class="cards">
+        <div class="card">
+          <img src="https://via.placeholder.com/300x200" alt="Project" />
+          <h3>Project 1</h3>
+          <p>Creative portfolio website.</p>
+        </div>
+        <div class="card">
+          <img src="https://via.placeholder.com/300x200" alt="Project" />
+          <h3>Project 2</h3>
+          <p>Responsive landing page.</p>
+        </div>
+        <div class="card">
+          <img src="https://via.placeholder.com/300x200" alt="Project" />
+          <h3>Project 3</h3>
+          <p>Modern dashboard UI.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <h2>Contact Me</h2>
+      <p>Email: your@email.com</p>
+    </section>
+
+    <footer>
+      <p>© 2026 Your Name | All Rights Reserved</p>
+    </footer>
+
+    <script>
+      function toggleTheme() {
+        document.body.classList.toggle("light");
+      }
+
+      // Scroll animation
+      const sections = document.querySelectorAll(".section");
+      window.addEventListener("scroll", () => {
+        const trigger = window.innerHeight * 0.85;
+        sections.forEach((sec) => {
+          const top = sec.getBoundingClientRect().top;
+          if (top < trigger) {
+            sec.classList.add("show");
+          }
+        });
+      });
+
+      // Skill bar animation
+      const skillBars = document.querySelectorAll(".bar span");
+      window.addEventListener("scroll", () => {
+        skillBars.forEach((bar) => {
+          if (bar.getBoundingClientRect().top < window.innerHeight) {
+            bar.style.width = bar.getAttribute("data-width");
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
